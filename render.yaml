@@ -1,0 +1,7 @@
+services:
+  - type: web
+    name: musllim-download
+    env: static
+    plan: free
+    buildCommand: "true"
+    staticPublishPath: .
