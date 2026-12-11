@@ -425,6 +425,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
 
   /* Other platforms: try cobalt public instances */
   var COBALT=[
+    "https://musllim-cobalt.onrender.com/",
     "https://bergung-api.hoffnungfuerdiezukunft.net/",
     "https://yuuri-c.meowing.de/",
     "https://download.cloudwaddie.com/",
@@ -444,7 +445,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       method:"POST",
       headers:{"Content-Type":"application/json","Accept":"application/json"},
       body:JSON.stringify(body)
-    },18000).then(function(j){
+    },(idx===0?60000:18000)).then(function(j){
       if(j&&(j.status==="tunnel"||j.status==="redirect")&&j.url) return j;
       if(j&&j.status==="picker"&&j.picker&&j.picker.length) return j;
       throw new Error("cobalt error");
