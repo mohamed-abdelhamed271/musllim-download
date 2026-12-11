@@ -523,8 +523,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       body:JSON.stringify({url:u.href})
     },120000);
   }
-  function tryYtdlp(u,p){
-    return resolveYtdlp(YTDLP,u).catch(function(){return resolveYtdlp(YTDLP2,u);}).then(function(j){
+  function showYtdlpResult(j,p){
       if(!j||!j.formats||!j.formats.length) throw new Error("ytdlp empty");
       var pick=pickYtdlpFormat(j);
       if(!pick.video&&quality!=="audio") throw new Error("ytdlp no video");
@@ -546,7 +545,13 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
         '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
         '<div class="rbtns">'+btns+'</div>',true);
       if(pick.video) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",pick.video.url);
-    });
+  }
+  function tryYtdlp(u,p){
+    return resolveYtdlp(YTDLP,u).catch(function(){return resolveYtdlp(YTDLP2,u);}).then(function(j){return showYtdlpResult(j,p);});
+  }
+  function tryYtdlpFast(u,p){
+    /* لليوتيوب: Railway أولاً لأنه أسرع (ريك أستلي ~5 ثواني)، وبعدين Render */
+    return resolveYtdlp(YTDLP2,u).catch(function(){return resolveYtdlp(YTDLP,u);}).then(function(j){return showYtdlpResult(j,p);});
   }
 
   function downloadOther(u,p){
@@ -606,6 +611,8 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       });
     }else if(p&&p.en==="TikTok"){
       job=downloadTikTok(u).catch(function(){return downloadOther(u,p);});
+    }else if(p&&p.en==="YouTube"){
+      job=tryYtdlpFast(u,p).catch(function(){return downloadOther(u,p);});
     }else{
       job=downloadOther(u,p);
     }
