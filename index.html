@@ -393,6 +393,27 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
     },function(e){if(t)clearTimeout(t);throw e;});
   }
 
+  function safeName(s,ext){
+    s=String(s||"musllim-video").replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g," ").trim().slice(0,60);
+    return (s||"musllim-video")+ext;
+  }
+  /* نزّل الملف فعلاً بدل ما يفتح في صفحة (مشكلة سفاري آيفون): نجيبه كـ blob وبعدين نحفظه باسم واضح */
+  function saveFile(url,name,btn){
+    var old=btn?btn.innerHTML:"";
+    if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>جاري التحميل على جهازك...';}
+    fetch(url).then(function(r){if(!r.ok)throw new Error("http "+r.status);return r.blob();}).then(function(b){
+      var a=document.createElement("a");
+      a.href=URL.createObjectURL(b);a.download=name;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},5000);
+      toast("✅ بيتحمّل دلوقتي — شوف مجلد التنزيلات");
+    }).catch(function(){
+      window.open(url,"_blank");
+      toast("⚠️ لو فتح الفيديو بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو»");
+    }).then(function(){if(btn){btn.disabled=false;btn.innerHTML=old;}});
+  }
+  window.__save=saveFile;
+
   /* TikTok: no-watermark via tikwm */
   function downloadTikTok(u){
     var api="https://www.tikwm.com/api/?url="+encodeURIComponent(u.href)+"&hd=1";
@@ -404,20 +425,21 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       var title=d.title||"فيديو تيك توك";
       var author=(d.author&&(d.author.nickname||d.author.unique_id))||"";
       var btns="";
+      var vname=safeName(title,".mp4");
       if(quality==="audio"&&d.music){
-        btns+='<a class="rbtn main" href="'+esc(d.music)+'" target="_blank" rel="noopener">🎵 تحميل الصوت MP3</a>';
+        btns+='<button class="rbtn main" type="button" data-url="'+esc(d.music)+'" data-name="'+esc(safeName(title,".mp3"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت MP3</button>';
       }
-      btns+='<a class="rbtn main" href="'+esc(clean)+'" target="_blank" rel="noopener">⬇️ تحميل بدون علامة مائية'+(d.hdplay?" (HD)":"")+'</a>';
+      btns+='<button class="rbtn main" type="button" data-url="'+esc(clean)+'" data-name="'+esc(vname)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل بدون علامة مائية'+(d.hdplay?" (HD)":"")+'</button>';
       if(normal&&normal!==clean)
-        btns+='<a class="rbtn alt" href="'+esc(normal)+'" target="_blank" rel="noopener">⬇️ نسخة عادية بدون علامة</a>';
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(normal)+'" data-name="'+esc(vname)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ نسخة عادية بدون علامة</button>';
       if(d.music&&quality!=="audio")
-        btns+='<a class="rbtn alt" href="'+esc(d.music)+'" target="_blank" rel="noopener">🎵 تحميل الصوت</a>';
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(d.music)+'" data-name="'+esc(safeName(title,".mp3"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
       showResult(
         '<h3>✅ جاهز! بدون علامة مائية</h3><div class="rflex">'+
         (d.cover?'<img src="'+esc(d.cover)+'" alt="صورة الفيديو">':"")+
         '<div class="rmeta"><div class="t">'+esc(title)+'</div>'+
         (author?'<div class="a">👤 '+esc(author)+'</div>':"")+
-        '<div class="a">دوس زرار التحميل وهيفتح الفيديو النظيف — لو فتح بدل ما ينزّل، دوس مطولاً واختار «حفظ».</div>'+
+        '<div class="a">دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً واختار «حفظ الفيديو».</div>'+
         '</div></div><div class="rbtns">'+btns+'</div>',true);
       addHistory(title,d.cover,clean);
     });
@@ -454,17 +476,19 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
   function downloadOther(u,p){
     return tryCobalt(u,0).then(function(j){
       var btns="";
+      var fname=(j.filename||"").replace(/[\\/:*?"<>|]/g,"")||safeName("musllim-video",quality==="audio"?".mp3":".mp4");
       if(j.status==="picker"){
         j.picker.slice(0,8).forEach(function(it,i){
-          btns+='<a class="rbtn '+(i===0?"main":"alt")+'" href="'+esc(it.url)+'" target="_blank" rel="noopener">⬇️ تحميل '+(it.type==="photo"?"الصورة":"الفيديو")+" "+(i+1)+'</a>';
+          var nm=safeName("musllim-"+(i+1),it.type==="photo"?".jpg":".mp4");
+          btns+='<button class="rbtn '+(i===0?"main":"alt")+'" type="button" data-url="'+esc(it.url)+'" data-name="'+esc(nm)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل '+(it.type==="photo"?"الصورة":"الفيديو")+" "+(i+1)+'</button>';
         });
-        if(j.audio) btns+='<a class="rbtn alt" href="'+esc(j.audio)+'" target="_blank" rel="noopener">🎵 تحميل الصوت</a>';
+        if(j.audio) btns+='<button class="rbtn alt" type="button" data-url="'+esc(j.audio)+'" data-name="'+esc(safeName("musllim-audio",".mp3"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
       }else{
-        btns='<a class="rbtn main" href="'+esc(j.url)+'" target="_blank" rel="noopener">⬇️ '+
-          (quality==="audio"?"تحميل الصوت MP3":"تحميل الفيديو")+'</a>';
+        btns='<button class="rbtn main" type="button" data-url="'+esc(j.url)+'" data-name="'+esc(fname)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ '+
+          (quality==="audio"?"تحميل الصوت MP3":"تحميل الفيديو")+'</button>';
       }
       showResult('<h3>✅ جاهز للتحميل'+(p?" من "+esc(p.name):"")+'</h3>'+
-        '<p>دوس زرار التحميل — لو الفيديو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
+        '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
         '<div class="rbtns">'+btns+'</div>',true);
       if(j.url) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",j.url);
     });
@@ -498,8 +522,10 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
     var job;
     if(/\.(mp4|webm|mov|m4v|mp3|m4a)(\?|#|$)/i.test(u.pathname)&&(!p||p.en==="Direct MP4")){
       job=Promise.resolve().then(function(){
+        var m=/\.(mp4|webm|mov|m4v|mp3|m4a)/i.exec(u.pathname);
+        var nm=safeName("musllim-video",(m?m[0].toLowerCase():".mp4"));
         showResult('<h3>✅ ده رابط ملف مباشر</h3><p>دوس تحميل وهيتنزّل على طول.</p>'+
-          '<div class="rbtns"><a class="rbtn main" href="'+esc(u.href)+'" target="_blank" rel="noopener" download>⬇️ تحميل الملف</a></div>',true);
+          '<div class="rbtns"><button class="rbtn main" type="button" data-url="'+esc(u.href)+'" data-name="'+esc(nm)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل الملف</button></div>',true);
         addHistory("ملف مباشر","",u.href);
       });
     }else if(p&&p.en==="TikTok"){
