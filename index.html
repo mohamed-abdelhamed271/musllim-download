@@ -220,8 +220,8 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
   </section>
 
   <section class="sec">
-    <h3>🌐 المنصات المدعومة</h3>
-    <p class="sub">دوس على المنصة وهيجهزلك مكان اللصق، أو الصق أي رابط على طول والموقع هيتعرف على المنصة لوحده.</p>
+    <h3>🌐 دول أمثلة بس — جرّب أي لينك</h3>
+    <p class="sub">دول أشهر المنصات، بس مش دول بس! دوس على أي واحدة وهيجهزلك مكان اللصق، أو الصق أي رابط من أي مكان على طول — الموقع بيدعم منصات كتير غير دول، جرّب وهتلاقيه شغال 😉</p>
     <div class="pgrid" id="pgrid"></div>
   </section>
 
@@ -281,12 +281,12 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
     {name:"يوتيوب",en:"YouTube",icon:"▶",color:"#ff0000",hosts:["youtube.com","youtu.be","m.youtube.com","youtube-nocookie.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.youtube.com/watch?v=..."},
     {name:"انستجرام",en:"Instagram",icon:"◎",color:"#d62976",hosts:["instagram.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.instagram.com/reel/..."},
     {name:"فيسبوك",en:"Facebook",icon:"f",color:"#1877f2",hosts:["facebook.com","fb.watch","m.facebook.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.facebook.com/watch/?v=..."},
-    {name:"تويتر X",en:"X / Twitter",icon:"𝕏",color:"#000000",hosts:["twitter.com","x.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://x.com/user/status/..."},
-    {name:"سناب شات",en:"Snapchat",icon:"👻",color:"#b8a600",hosts:["snapchat.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.snapchat.com/spotlight/..."},
-    {name:"بينترست",en:"Pinterest",icon:"P",color:"#e60023",hosts:["pinterest.com","pin.it"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.pinterest.com/pin/..."},
-    {name:"ريديت",en:"Reddit",icon:"◍",color:"#ff4500",hosts:["reddit.com","redd.it"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.reddit.com/r/.../comments/..."},
-    {name:"فيميو",en:"Vimeo",icon:"V",color:"#1ab7ea",hosts:["vimeo.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://vimeo.com/..."},
-    {name:"تويتش",en:"Twitch",icon:"◧",color:"#9146ff",hosts:["twitch.tv"],hint:"مشاركة ← نسخ الرابط",ph:"https://clips.twitch.tv/..."},
+    {name:"تويتر X",en:"X / Twitter",icon:"𝕏",color:"#000000",hosts:["twitter.com","x.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://x.com/user/status/...",hide:1},
+    {name:"سناب شات",en:"Snapchat",icon:"👻",color:"#b8a600",hosts:["snapchat.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.snapchat.com/spotlight/...",hide:1},
+    {name:"بينترست",en:"Pinterest",icon:"P",color:"#e60023",hosts:["pinterest.com","pin.it"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.pinterest.com/pin/...",hide:1},
+    {name:"ريديت",en:"Reddit",icon:"◍",color:"#ff4500",hosts:["reddit.com","redd.it"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.reddit.com/r/.../comments/...",hide:1},
+    {name:"فيميو",en:"Vimeo",icon:"V",color:"#1ab7ea",hosts:["vimeo.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://vimeo.com/...",hide:1},
+    {name:"تويتش",en:"Twitch",icon:"◧",color:"#9146ff",hosts:["twitch.tv"],hint:"مشاركة ← نسخ الرابط",ph:"https://clips.twitch.tv/...",hide:1},
     {name:"ديلي موشن",en:"Dailymotion",icon:"D",color:"#0a0a0a",hosts:["dailymotion.com","dai.ly"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.dailymotion.com/video/..."},
     {name:"رابط مباشر",en:"Direct MP4",icon:"⬇",color:"#00a86b",hosts:[],hint:"أي رابط ملف فيديو مباشر",ph:"https://example.com/video.mp4"}
   ];
@@ -356,6 +356,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
   /* platforms grid */
   var pgrid=document.getElementById("pgrid");
   PLATFORMS.forEach(function(p){
+    if(p.hide) return;
     var b=document.createElement("button");
     b.type="button"; b.className="plat";
     b.innerHTML='<span class="ic" style="background:'+p.color+'">'+esc(p.icon)+'</span>'+
