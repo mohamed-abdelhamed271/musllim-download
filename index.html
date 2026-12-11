@@ -288,6 +288,8 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
     {name:"فيميو",en:"Vimeo",icon:"V",color:"#1ab7ea",hosts:["vimeo.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://vimeo.com/...",hide:1},
     {name:"تويتش",en:"Twitch",icon:"◧",color:"#9146ff",hosts:["twitch.tv"],hint:"مشاركة ← نسخ الرابط",ph:"https://clips.twitch.tv/...",hide:1},
     {name:"ديلي موشن",en:"Dailymotion",icon:"D",color:"#0a0a0a",hosts:["dailymotion.com","dai.ly"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.dailymotion.com/video/..."},
+    {name:"بورن هب",en:"Pornhub",icon:"P",color:"#ff9900",hosts:["pornhub.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.pornhub.com/view_video.php?viewkey=...",hide:1},
+    {name:"إكس إن إكس إكس",en:"Xnxx",icon:"X",color:"#cc0000",hosts:["xnxx.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.xnxx.com/video-.../...",hide:1},
     {name:"رابط مباشر",en:"Direct MP4",icon:"⬇",color:"#00a86b",hosts:[],hint:"أي رابط ملف فيديو مباشر",ph:"https://example.com/video.mp4"}
   ];
 
@@ -494,6 +496,55 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       throw new Error("cobalt error");
     }).catch(function(){return tryCobalt(u,idx+1);});
   }
+  /* سيرفر yt-dlp الخاص بنا — بديل لما cobalt يفشل (يوتيوب + بورن هب + Xnxx + أي موقع تاني) */
+  var YTDLP="https://musllim-ytdlp.onrender.com/";
+  fetch(YTDLP,{method:"GET"}).catch(function(){});
+  function pickYtdlpFormat(j){
+    var wantH=(quality==="max"||quality==="audio")?1080:parseInt(quality,10)||1080;
+    var vids=[],auds=[];
+    (j.formats||[]).forEach(function(f){
+      if(!f.url) return;
+      var hasV=f.vcodec&&f.vcodec!=="none",hasA=f.acodec&&f.acodec!=="none";
+      if(hasV&&hasA&&(f.ext==="mp4"||f.ext==="webm")) vids.push(f);
+      else if(!hasV&&hasA) auds.push(f);
+    });
+    vids.sort(function(a,b){return (b.height||0)-(a.height||0);});
+    auds.sort(function(a,b){return (b.filesize||0)-(a.filesize||0);});
+    var best=null;
+    for(var i=0;i<vids.length;i++){ if((vids[i].height||0)<=wantH){best=vids[i];break;} }
+    if(!best) best=vids[0]||null;
+    return {video:best,audio:auds[0]||null};
+  }
+  function tryYtdlp(u,p){
+    return fetchJson(YTDLP+"resolve",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:u.href})
+    },120000).then(function(j){
+      if(!j||!j.formats||!j.formats.length) throw new Error("ytdlp empty");
+      var pick=pickYtdlpFormat(j);
+      if(!pick.video&&quality!=="audio") throw new Error("ytdlp no video");
+      var btns="";
+      var base=safeName(j.title||"musllim-video");
+      if(quality==="audio"){
+        var af=pick.audio||pick.video;
+        if(!af) throw new Error("ytdlp no audio");
+        btns='<button class="rbtn main" type="button" data-url="'+esc(af.url)+'" data-name="'+esc(base+"."+(af.ext||"m4a"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
+      }else{
+        if(pick.video){
+          btns='<button class="rbtn main" type="button" data-url="'+esc(pick.video.url)+'" data-name="'+esc(base+"."+(pick.video.ext||"mp4"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل الفيديو'+(pick.video.height?" ("+pick.video.height+"p)":"")+'</button>';
+        }
+        if(pick.audio){
+          btns+='<button class="rbtn alt" type="button" data-url="'+esc(pick.audio.url)+'" data-name="'+esc(base+"."+(pick.audio.ext||"m4a"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
+        }
+      }
+      showResult('<h3>✅ جاهز للتحميل'+(p?" من "+esc(p.name):"")+'</h3>'+
+        '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
+        '<div class="rbtns">'+btns+'</div>',true);
+      if(pick.video) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",pick.video.url);
+    });
+  }
+
   function downloadOther(u,p){
     return tryCobalt(u,0).then(function(j){
       var btns="";
@@ -512,7 +563,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
         '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
         '<div class="rbtns">'+btns+'</div>',true);
       if(j.url) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",j.url);
-    });
+    }).catch(function(){return tryYtdlp(u,p);});
   }
 
   function showFail(u,p){
