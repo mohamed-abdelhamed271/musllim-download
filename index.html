@@ -572,7 +572,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
         '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
         '<div class="rbtns">'+btns+'</div>',true);
       if(j.url) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",j.url);
-    }).catch(function(){return tryYtdlp(u,p);});
+    }).catch(function(){return (p&&p.en==="YouTube")?tryYtdlpFast(u,p):tryYtdlp(u,p);});
   }
 
   function showFail(u,p){
@@ -612,7 +612,8 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
     }else if(p&&p.en==="TikTok"){
       job=downloadTikTok(u).catch(function(){return downloadOther(u,p);});
     }else if(p&&p.en==="YouTube"){
-      job=tryYtdlpFast(u,p).catch(function(){return downloadOther(u,p);});
+      /* يوتيوب: cobalt الأول — جودة أعلى (1080p) — وبعدين yt-dlp السريع */
+      job=downloadOther(u,p);
     }else{
       job=downloadOther(u,p);
     }
