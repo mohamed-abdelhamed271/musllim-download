@@ -523,7 +523,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       body:JSON.stringify({url:u.href})
     },120000);
   }
-  function showYtdlpResult(j,p){
+  function showYtdlpResult(j,p,u){
       if(!j||!j.formats||!j.formats.length) throw new Error("ytdlp empty");
       var pick=pickYtdlpFormat(j);
       if(!pick.video&&quality!=="audio") throw new Error("ytdlp no video");
@@ -537,6 +537,10 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
         if(pick.video){
           btns='<button class="rbtn main" type="button" data-url="'+esc(pick.video.url)+'" data-name="'+esc(base+"."+(pick.video.ext||"mp4"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل الفيديو'+(pick.video.height?" ("+pick.video.height+"p)":"")+'</button>';
         }
+        if(p&&p.en==="YouTube"&&u){
+          btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,1080,this);return false;">🎬 تحميل 1080p (صوت وصورة)</button>';
+          btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,720,this);return false;">🎬 تحميل 720p (صوت وصورة)</button>';
+        }
         if(pick.audio){
           btns+='<button class="rbtn alt" type="button" data-url="'+esc(pick.audio.url)+'" data-name="'+esc(base+"."+(pick.audio.ext||"m4a"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
         }
@@ -547,12 +551,48 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       if(pick.video) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",pick.video.url);
   }
   function tryYtdlp(u,p){
-    return resolveYtdlp(YTDLP,u).catch(function(){return resolveYtdlp(YTDLP2,u);}).then(function(j){return showYtdlpResult(j,p);});
+    return resolveYtdlp(YTDLP,u).catch(function(){return resolveYtdlp(YTDLP2,u);}).then(function(j){return showYtdlpResult(j,p,u);});
   }
   function tryYtdlpFast(u,p){
     /* لليوتيوب: Railway أولاً لأنه أسرع (ريك أستلي ~5 ثواني)، وبعدين Render */
-    return resolveYtdlp(YTDLP2,u).catch(function(){return resolveYtdlp(YTDLP,u);}).then(function(j){return showYtdlpResult(j,p);});
+    return resolveYtdlp(YTDLP2,u).catch(function(){return resolveYtdlp(YTDLP,u);}).then(function(j){return showYtdlpResult(j,p,u);});
   }
+  /* دمج صوت وصورة على السيرفر — جودة 1080p حقيقية لليوتيوب */
+  function mergeDownload(base,u,height){
+    return fetchJson(base+"merge",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:u.href,height:height})
+    },60000).then(function(j){
+      if(!j||!j.job) throw new Error("merge no job");
+      var jobId=j.job,tries=0;
+      return new Promise(function(resolve,reject){
+        (function poll(){
+          tries++;
+          if(tries>80){reject(new Error("merge timeout"));return;}
+          fetchJson(base+"job/"+jobId,{method:"GET"},30000).then(function(s){
+            if(s.status==="done"&&s.url) resolve(s);
+            else if(s.status==="error") reject(new Error(s.error||"merge error"));
+            else setTimeout(poll,3000);
+          }).catch(function(){setTimeout(poll,3000);});
+        })();
+      });
+    });
+  }
+  window.__merge=function(url,height,btn){
+    var u=parseUrl(url); if(!u) return false;
+    var orig=btn.innerHTML; btn.disabled=true;
+    btn.innerHTML='<span class="spinner"></span>جاري تجهيز '+height+'p... ممكن ياخد دقيقة، استنى';
+    mergeDownload(YTDLP2,u,height).catch(function(){return mergeDownload(YTDLP,u,height);}).then(function(s){
+      btn.disabled=false; btn.innerHTML=orig;
+      toast("✅ جاهز "+(s.height||height)+"p — بيتحمّل دلوقتي");
+      window.__save(s.url,safeName(s.title||"musllim-video",".mp4"),btn);
+    }).catch(function(){
+      btn.disabled=false; btn.innerHTML=orig;
+      toast("⚠️ معرفناش نجهّز الجودة دي، جرّب الزرار التاني");
+    });
+    return false;
+  };
 
   function downloadOther(u,p){
     return tryCobalt(u,0).then(function(j){
@@ -567,6 +607,10 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
       }else{
         btns='<button class="rbtn main" type="button" data-url="'+esc(j.url)+'" data-name="'+esc(fname)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ '+
           (quality==="audio"?"تحميل الصوت MP3":"تحميل الفيديو")+'</button>';
+      }
+      if(p&&p.en==="YouTube"&&quality!=="audio"){
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,1080,this);return false;">🎬 تحميل 1080p (صوت وصورة)</button>';
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,720,this);return false;">🎬 تحميل 720p (صوت وصورة)</button>';
       }
       showResult('<h3>✅ جاهز للتحميل'+(p?" من "+esc(p.name):"")+'</h3>'+
         '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
