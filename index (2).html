@@ -1,0 +1,682 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>musllim Top One 🔝1️⃣ — تحميل فيديوهات بدون علامة مائية</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&family=Inter:wght@600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#eef2f7; --bg2:#dfe8f3; --card:#ffffff; --card2:#f4f7fb;
+  --ink:#0b1220; --muted:#5b6b82; --line:#d7e0ec;
+  --accent:#00a86b; --accent2:#0077ff; --gold:#f5a623;
+  --btn:#0b1220; --btn-ink:#fff; --shadow:0 24px 60px rgba(11,18,32,.14);
+  --ok:#067647; --err:#b42318; --errbg:#fef3f2; --okbg:#ecfdf3;
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#060a13; --bg2:#0a1220; --card:#0d1626; --card2:#111e33;
+    --ink:#f2f6fc; --muted:#9db0c8; --line:#1e2f4a;
+    --accent:#2ee6a8; --accent2:#4da3ff; --gold:#ffc24d;
+    --btn:#2ee6a8; --btn-ink:#04150d; --shadow:0 24px 60px rgba(0,0,0,.45);
+    --ok:#32d583; --err:#f97066; --errbg:#2a1210; --okbg:#0a2418;
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; font-family:"Cairo",system-ui,sans-serif; color:var(--ink);
+  background:
+    radial-gradient(900px 480px at 85% -10%, color-mix(in srgb,var(--accent2) 22%, transparent), transparent 60%),
+    radial-gradient(800px 420px at 5% 0%, color-mix(in srgb,var(--accent) 20%, transparent), transparent 60%),
+    linear-gradient(180deg,var(--bg),var(--bg2));
+  min-height:100vh;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input,select,summary{min-height:44px;font-family:inherit}
+a{color:inherit}
+.wrap{max-width:1060px;margin:0 auto;padding:22px 16px 56px}
+
+/* header */
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{width:52px;height:52px;border-radius:16px;display:grid;place-items:center;font-size:26px;
+  background:linear-gradient(135deg,var(--accent),var(--accent2));box-shadow:var(--shadow);flex:0 0 auto}
+.brand h1{margin:0;font-family:"Inter","Cairo",sans-serif;font-size:clamp(22px,4.5vw,32px);font-weight:800;letter-spacing:.2px;direction:ltr;text-align:right}
+.brand small{display:block;font-family:"Cairo";font-size:13px;color:var(--muted);font-weight:700}
+.badges{display:flex;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:6px;padding:8px 13px;border:1px solid var(--line);
+  background:var(--card);border-radius:999px;font-size:13px;font-weight:800}
+.pill.gold{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,var(--line))}
+
+/* hero */
+.hero{text-align:center;padding:42px 6px 8px}
+.hero h2{margin:0;font-size:clamp(30px,6.5vw,56px);line-height:1.25;font-weight:900}
+.hero h2 .grad{background:linear-gradient(90deg,var(--accent),var(--accent2));
+  -webkit-background-clip:text;background-clip:text;color:transparent}
+.hero p{margin:14px auto 0;max-width:680px;color:var(--muted);font-size:clamp(15px,2.6vw,18px);line-height:1.9;font-weight:600}
+.hero .nowm{display:inline-block;margin-top:16px;padding:9px 18px;border-radius:999px;font-weight:900;font-size:15px;
+  background:var(--okbg);color:var(--ok);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
+
+/* downloader card */
+.card{margin-top:26px;background:var(--card);border:1px solid var(--line);border-radius:26px;
+  box-shadow:var(--shadow);padding:clamp(18px,4vw,32px)}
+.label{font-weight:900;font-size:16px;margin:0 0 10px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.detect{font-size:13px;font-weight:800;color:var(--muted)}
+.detect.on{color:var(--ok)}
+.inputrow{display:flex;gap:10px}
+.inputrow input{flex:1;min-width:0;height:58px;border-radius:16px;border:2px solid var(--line);
+  background:var(--card2);color:var(--ink);padding:0 16px;font-size:16px;outline:none;direction:ltr;text-align:left}
+.inputrow input:focus{border-color:var(--accent)}
+.pastebtn{flex:0 0 auto;height:58px;padding:0 20px;border-radius:16px;border:1px solid var(--line);
+  background:var(--card2);color:var(--ink);font-weight:900;font-size:15px;cursor:pointer}
+.pastebtn:active{transform:scale(.97)}
+.quality{margin-top:20px}
+.qgrid{display:flex;gap:9px;flex-wrap:wrap}
+.qbtn{padding:10px 18px;border-radius:999px;border:2px solid var(--line);background:var(--card2);
+  color:var(--ink);font-weight:900;font-size:15px;cursor:pointer;min-height:48px}
+.qbtn[aria-pressed="true"]{background:var(--btn);color:var(--btn-ink);border-color:var(--btn)}
+.qbtn small{display:block;font-size:11px;font-weight:700;opacity:.75}
+.dlbtn{margin-top:22px;width:100%;height:64px;border:0;border-radius:18px;cursor:pointer;
+  background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff;
+  font-size:20px;font-weight:900;box-shadow:0 14px 34px color-mix(in srgb,var(--accent) 35%,transparent)}
+.dlbtn:active{transform:scale(.99)}
+.dlbtn:disabled{opacity:.6;cursor:wait}
+.hint{margin:12px 2px 0;color:var(--muted);font-size:13px;font-weight:600;line-height:1.8;text-align:center}
+.spinner{display:inline-block;width:20px;height:20px;border:3px solid rgba(255,255,255,.4);
+  border-top-color:#fff;border-radius:50%;vertical-align:-4px;margin-inline-end:8px;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion:reduce){.spinner{animation-duration:2s}html{scroll-behavior:auto}}
+
+/* result */
+.result{margin-top:22px;border-radius:20px;padding:18px;display:none}
+.result.show{display:block}
+.result.ok{background:var(--okbg);border:1px solid color-mix(in srgb,var(--ok) 35%,transparent)}
+.result.err{background:var(--errbg);border:1px solid color-mix(in srgb,var(--err) 35%,transparent)}
+.result h3{margin:0 0 8px;font-size:19px;font-weight:900}
+.result p{margin:0;color:var(--muted);font-weight:600;line-height:1.9;font-size:15px}
+.rflex{display:flex;gap:16px;align-items:flex-start}
+.rflex img{width:110px;height:150px;object-fit:cover;border-radius:14px;flex:0 0 auto;background:var(--card2)}
+.rmeta{min-width:0;flex:1}
+.rmeta .t{font-weight:800;line-height:1.7;word-break:break-word}
+.rmeta .a{color:var(--muted);font-weight:700;font-size:14px;margin-top:2px}
+.rbtns{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.rbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:52px;
+  padding:10px 22px;border-radius:14px;font-weight:900;font-size:16px;text-decoration:none;cursor:pointer;border:0}
+.rbtn.main{background:linear-gradient(90deg,var(--accent),var(--accent2));color:#fff}
+.rbtn.alt{background:var(--card);color:var(--ink);border:1px solid var(--line)}
+@media(max-width:560px){.rflex img{width:84px;height:114px}.rbtn{flex:1 1 100%}}
+
+/* platforms */
+.sec{margin-top:44px}
+.sec h3{margin:0 0 6px;font-size:clamp(22px,4vw,30px);font-weight:900}
+.sec .sub{margin:0 0 18px;color:var(--muted);font-weight:600;line-height:1.9}
+.pgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px}
+.plat{display:flex;align-items:center;gap:11px;padding:15px;border-radius:18px;background:var(--card);
+  border:1px solid var(--line);cursor:pointer;text-align:right;color:var(--ink);width:100%}
+.plat:active{transform:scale(.98)}
+.plat .ic{width:44px;height:44px;border-radius:13px;display:grid;place-items:center;color:#fff;
+  font-family:"Inter";font-weight:800;font-size:19px;flex:0 0 auto}
+.plat b{display:block;font-size:16px}
+.plat span{font-size:12px;color:var(--muted);font-weight:700}
+
+/* steps + features */
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:12px}
+.step{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:20px}
+.step .n{width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font-weight:900;font-size:19px;
+  background:var(--btn);color:var(--btn-ink);margin-bottom:12px}
+.step b{font-size:17px}
+.step p{margin:6px 0 0;color:var(--muted);font-weight:600;line-height:1.9;font-size:14px}
+.feats{display:flex;gap:9px;flex-wrap:wrap}
+.feat{padding:11px 17px;border-radius:999px;background:var(--card);border:1px solid var(--line);font-weight:800;font-size:14px}
+
+/* history */
+#historySec{display:none}
+.hist{display:grid;gap:10px}
+.hitem{display:flex;gap:12px;align-items:center;background:var(--card);border:1px solid var(--line);
+  border-radius:16px;padding:12px 14px}
+.hitem img{width:46px;height:60px;object-fit:cover;border-radius:9px;background:var(--card2);flex:0 0 auto}
+.hitem .ht{flex:1;min-width:0;font-weight:700;font-size:14px;line-height:1.6;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hitem a{flex:0 0 auto;padding:10px 16px;border-radius:11px;background:var(--btn);color:var(--btn-ink);
+  font-weight:900;text-decoration:none;font-size:14px;display:inline-flex;align-items:center;min-height:44px}
+
+/* faq */
+details{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:6px 18px;margin-bottom:10px}
+summary{cursor:pointer;font-weight:900;font-size:16px;display:flex;align-items:center;padding:10px 0}
+details p{margin:0 0 16px;color:var(--muted);font-weight:600;line-height:1.95}
+
+footer{margin-top:48px;text-align:center;color:var(--muted);font-weight:700;font-size:14px;line-height:2}
+footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight:800;color:var(--ink)}
+.toast{position:fixed;inset-inline:16px;bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  max-width:520px;margin:0 auto;background:var(--ink);color:var(--bg);border-radius:14px;padding:14px 18px;
+  font-weight:800;text-align:center;box-shadow:var(--shadow);opacity:0;pointer-events:none;transition:opacity .25s;z-index:50}
+.toast.show{opacity:1}
+@media(max-width:560px){
+  .inputrow{flex-direction:column}
+  .pastebtn{width:100%}
+  .badges{display:none}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <div class="brand">
+      <div class="logo" aria-hidden="true">⬇️</div>
+      <div>
+        <h1>musllim Top One 🔝1️⃣</h1>
+        <small>تحميل فيديوهات من كل المنصات</small>
+      </div>
+    </div>
+    <div class="badges">
+      <span class="pill gold">⭐ جودة عالية HD</span>
+      <span class="pill">🚫 بدون علامة مائية</span>
+      <span class="pill">⚡ سريع ومجاني</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <h2>حمّل أي فيديو من أي منصة<br><span class="grad">بجودة عالية وبدون علامة مائية</span></h2>
+    <p>الصق رابط الفيديو من تيك توك، يوتيوب، انستجرام، فيسبوك، تويتر (X) وغيرها، واختار الجودة، وحمّل على طول — بدون تسجيل وبدون برامج.</p>
+    <span class="nowm">✅ بدون علامة مائية — No Watermark</span>
+  </section>
+
+  <main class="card" id="downloader">
+    <p class="label"><span>🔗 الصق رابط الفيديو هنا</span><span class="detect" id="detect">لسه مفيش رابط</span></p>
+    <div class="inputrow">
+      <input id="url" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+             placeholder="https://www.tiktok.com/@user/video/..." aria-label="رابط الفيديو">
+      <button class="pastebtn" id="pasteBtn" type="button">📋 لصق</button>
+    </div>
+
+    <div class="quality">
+      <p class="label"><span>🎚️ اختار الجودة</span></p>
+      <div class="qgrid" id="qgrid" role="group" aria-label="جودة التحميل">
+        <button class="qbtn" type="button" data-q="max" aria-pressed="true">أعلى جودة<small>الأفضل المتاح</small></button>
+        <button class="qbtn" type="button" data-q="1080" aria-pressed="false">1080p<small>Full HD</small></button>
+        <button class="qbtn" type="button" data-q="720" aria-pressed="false">720p<small>HD</small></button>
+        <button class="qbtn" type="button" data-q="480" aria-pressed="false">480p<small>متوسطة</small></button>
+        <button class="qbtn" type="button" data-q="360" aria-pressed="false">360p<small>خفيفة</small></button>
+        <button class="qbtn" type="button" data-q="audio" aria-pressed="false">🎵 صوت بس<small>MP3</small></button>
+      </div>
+    </div>
+
+    <button class="dlbtn" id="dlBtn" type="button">⬇️ تحميل الفيديو دلوقتي</button>
+    <p class="hint">انسخ رابط الفيديو من المنصة (مشاركة ← نسخ الرابط) والصقه هنا. التيك توك بيتحمّل بدون علامة مائية تلقائياً.</p>
+
+    <div class="result" id="result" role="status" aria-live="polite"></div>
+  </main>
+
+  <section class="sec" id="historySec">
+    <h3>🕘 آخر تحميلاتك</h3>
+    <p class="sub">الفيديوهات اللي جبتها في الجلسة دي — تقدر تحمّلها تاني من هنا.</p>
+    <div class="hist" id="hist"></div>
+  </section>
+
+  <section class="sec">
+    <h3>🌐 دول أمثلة بس — جرّب أي لينك</h3>
+    <p class="sub">دول أشهر المنصات، بس مش دول بس! دوس على أي واحدة وهيجهزلك مكان اللصق، أو الصق أي رابط من أي مكان على طول — الموقع بيدعم منصات كتير غير دول، جرّب وهتلاقيه شغال 😉</p>
+    <div class="pgrid" id="pgrid"></div>
+  </section>
+
+  <section class="sec">
+    <h3>👌 بيشتغل إزاي؟</h3>
+    <p class="sub">٣ خطوات بس وخلاص.</p>
+    <div class="steps">
+      <div class="step"><div class="n">١</div><b>انسخ الرابط</b><p>افتح الفيديو في المنصة ودوس «مشاركة» وبعدين «نسخ الرابط».</p></div>
+      <div class="step"><div class="n">٢</div><b>الصقه هنا واختار الجودة</b><p>الصق الرابط في الخانة اللي فوق واختار الجودة اللي عايزها، أو الصوت بس MP3.</p></div>
+      <div class="step"><div class="n">٣</div><b>حمّل بدون علامة مائية</b><p>دوس «تحميل الفيديو» وهيظهرلك زرار التحميل المباشر بأعلى جودة متاحة.</p></div>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h3>💎 ليه musllim Top One؟</h3>
+    <p class="sub">كل اللي محتاجه في مكان واحد.</p>
+    <div class="feats">
+      <span class="feat">🚫 بدون علامة مائية</span>
+      <span class="feat">🎬 جودة لحد 1080p وأعلى</span>
+      <span class="feat">🎵 تحميل صوت MP3</span>
+      <span class="feat">⚡ تحميل سريع</span>
+      <span class="feat">🆓 مجاني بالكامل</span>
+      <span class="feat">🔓 بدون تسجيل</span>
+      <span class="feat">📱 شغال على الموبايل والكمبيوتر</span>
+      <span class="feat">🌐 كل المنصات المشهورة</span>
+    </div>
+  </section>
+
+  <section class="sec">
+    <h3>❓ أسئلة شائعة</h3>
+    <p class="sub">إجابات سريعة على أكتر حاجة بتتسأل.</p>
+    <details><summary>إزاي أحمّل فيديو تيك توك بدون علامة مائية؟</summary>
+      <p>انسخ رابط الفيديو من تيك توك (مشاركة ← نسخ الرابط)، الصقه هنا ودوس تحميل. هتظهرلك نسخة نظيفة بدون العلامة المائية، ونسخة HD لو متاحة، وكمان الصوت لوحده.</p></details>
+    <details><summary>أجيب رابط الفيديو منين؟</summary>
+      <p>من أي منصة: افتح الفيديو، دوس «مشاركة» أو النقط التلاتة، واختار «نسخ الرابط». بعدين الصقه في الخانة اللي فوق.</p></details>
+    <details><summary>ليه فيديو معين مش بيتحمّل؟</summary>
+      <p>ممكن يكون الحساب خاص (Private)، أو الفيديو اتشال، أو المنصة مانعة التحميل المباشر للرابط ده. اتأكد إن الرابط صح وإن الفيديو عام، وجرّب تاني.</p></details>
+    <details><summary>أقدر أحمّل الصوت بس؟</summary>
+      <p>أيوه، اختار «صوت بس MP3» من الجودات قبل ما تدوس تحميل، أو حمّل الصوت من زرار الصوت اللي بيظهر مع نتيجة التيك توك.</p></details>
+    <details><summary>الموقع مجاني؟</summary>
+      <p>أيوه، مجاني وبدون تسجيل وبدون ما تثبّت أي برنامج. حمّل بس المحتوى اللي ليك حق تستخدمه، واحترم حقوق أصحاب الفيديوهات.</p></details>
+  </section>
+
+  <footer>
+    <span class="fname">musllim Top One 🔝1️⃣</span><br>
+    تحميل فيديوهات بجودة عالية وبدون علامة مائية من كل المنصات
+  </footer>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script>
+(function(){
+  "use strict";
+  var PLATFORMS=[
+    {name:"تيك توك",en:"TikTok",icon:"♪",color:"#111111",hosts:["tiktok.com","vm.tiktok.com","vt.tiktok.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.tiktok.com/@user/video/..."},
+    {name:"يوتيوب",en:"YouTube",icon:"▶",color:"#ff0000",hosts:["youtube.com","youtu.be","m.youtube.com","youtube-nocookie.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.youtube.com/watch?v=..."},
+    {name:"انستجرام",en:"Instagram",icon:"◎",color:"#d62976",hosts:["instagram.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.instagram.com/reel/..."},
+    {name:"فيسبوك",en:"Facebook",icon:"f",color:"#1877f2",hosts:["facebook.com","fb.watch","m.facebook.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.facebook.com/watch/?v=..."},
+    {name:"تويتر X",en:"X / Twitter",icon:"𝕏",color:"#000000",hosts:["twitter.com","x.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://x.com/user/status/...",hide:1},
+    {name:"سناب شات",en:"Snapchat",icon:"👻",color:"#b8a600",hosts:["snapchat.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.snapchat.com/spotlight/...",hide:1},
+    {name:"بينترست",en:"Pinterest",icon:"P",color:"#e60023",hosts:["pinterest.com","pin.it"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.pinterest.com/pin/...",hide:1},
+    {name:"ريديت",en:"Reddit",icon:"◍",color:"#ff4500",hosts:["reddit.com","redd.it"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.reddit.com/r/.../comments/...",hide:1},
+    {name:"فيميو",en:"Vimeo",icon:"V",color:"#1ab7ea",hosts:["vimeo.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://vimeo.com/...",hide:1},
+    {name:"تويتش",en:"Twitch",icon:"◧",color:"#9146ff",hosts:["twitch.tv"],hint:"مشاركة ← نسخ الرابط",ph:"https://clips.twitch.tv/...",hide:1},
+    {name:"ديلي موشن",en:"Dailymotion",icon:"D",color:"#0a0a0a",hosts:["dailymotion.com","dai.ly"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.dailymotion.com/video/..."},
+    {name:"بورن هب",en:"Pornhub",icon:"P",color:"#ff9900",hosts:["pornhub.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.pornhub.com/view_video.php?viewkey=...",hide:1},
+    {name:"إكس إن إكس إكس",en:"Xnxx",icon:"X",color:"#cc0000",hosts:["xnxx.com"],hint:"مشاركة ← نسخ الرابط",ph:"https://www.xnxx.com/video-.../...",hide:1},
+    {name:"رابط مباشر",en:"Direct MP4",icon:"⬇",color:"#00a86b",hosts:[],hint:"أي رابط ملف فيديو مباشر",ph:"https://example.com/video.mp4"}
+  ];
+
+  var urlInput=document.getElementById("url"),
+      detectEl=document.getElementById("detect"),
+      dlBtn=document.getElementById("dlBtn"),
+      resultEl=document.getElementById("result"),
+      toastEl=document.getElementById("toast"),
+      quality="max", toastTimer=null;
+
+  function toast(msg){
+    toastEl.textContent=msg; toastEl.classList.add("show");
+    clearTimeout(toastTimer);
+    toastTimer=setTimeout(function(){toastEl.classList.remove("show");},2600);
+  }
+  function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];});}
+
+  function parseUrl(v){
+    v=(v||"").trim();
+    if(!v) return null;
+    if(!/^https?:\/\//i.test(v)) v="https://"+v;
+    try{ return new URL(v); }catch(e){ return null; }
+  }
+  function platformOf(u){
+    if(!u) return null;
+    var host=u.hostname.replace(/^www\./,"").toLowerCase();
+    for(var i=0;i<PLATFORMS.length;i++){
+      var p=PLATFORMS[i];
+      for(var j=0;j<p.hosts.length;j++){
+        var h=p.hosts[j].replace(/^www\./,"");
+        if(host===h||host.slice(-(h.length+1))==="."+h) return p;
+      }
+    }
+    if(/\.(mp4|webm|mov|m4v|mp3|m4a)(\?|#|$)/i.test(u.pathname)) return PLATFORMS[PLATFORMS.length-1];
+    return null;
+  }
+  function refreshDetect(){
+    var u=parseUrl(urlInput.value), p=platformOf(u);
+    if(!urlInput.value.trim()){detectEl.textContent="لسه مفيش رابط";detectEl.className="detect";}
+    else if(p){detectEl.textContent="✅ اتعرفنا عليه: "+p.name+" ("+p.en+")";detectEl.className="detect on";}
+    else if(u){detectEl.textContent="رابط من: "+u.hostname;detectEl.className="detect";}
+    else{detectEl.textContent="⚠️ الرابط ده مش مظبوط";detectEl.className="detect";}
+  }
+  urlInput.addEventListener("input",refreshDetect);
+  urlInput.addEventListener("keydown",function(e){if(e.key==="Enter") startDownload();});
+
+  document.getElementById("pasteBtn").addEventListener("click",function(){
+    if(navigator.clipboard&&navigator.clipboard.readText){
+      navigator.clipboard.readText().then(function(t){
+        if(t&&t.trim()){urlInput.value=t.trim();refreshDetect();toast("✅ اتلصق الرابط، دوس تحميل");}
+        else toast("الحافظة فاضية، انسخ الرابط الأول");
+      }).catch(function(){urlInput.focus();toast("الصق الرابط بنفسك في الخانة 👆");});
+    }else{urlInput.focus();toast("الصق الرابط بنفسك في الخانة 👆");}
+  });
+
+  var qbtns=document.querySelectorAll(".qbtn");
+  qbtns.forEach(function(b){
+    b.addEventListener("click",function(){
+      qbtns.forEach(function(x){x.setAttribute("aria-pressed","false");});
+      b.setAttribute("aria-pressed","true");
+      quality=b.getAttribute("data-q");
+    });
+  });
+
+  /* platforms grid */
+  var pgrid=document.getElementById("pgrid");
+  PLATFORMS.forEach(function(p){
+    if(p.hide) return;
+    var b=document.createElement("button");
+    b.type="button"; b.className="plat";
+    b.innerHTML='<span class="ic" style="background:'+p.color+'">'+esc(p.icon)+'</span>'+
+      '<span><b>'+esc(p.name)+'</b><span>'+esc(p.en)+" • "+esc(p.hint)+'</span></span>';
+    b.addEventListener("click",function(){
+      urlInput.placeholder=p.ph;
+      document.getElementById("downloader").scrollIntoView({behavior:"smooth",block:"center"});
+      setTimeout(function(){urlInput.focus();},350);
+      toast("الصق رابط "+p.name+" هنا 👆");
+    });
+    pgrid.appendChild(b);
+  });
+
+  function showResult(html,ok){
+    resultEl.className="result show "+(ok?"ok":"err");
+    resultEl.innerHTML=html;
+    resultEl.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  function addHistory(title,cover,link){
+    document.getElementById("historySec").style.display="block";
+    var item=document.createElement("div"); item.className="hitem";
+    item.innerHTML=(cover?'<img src="'+esc(cover)+'" alt="">':'')+
+      '<div class="ht">'+esc(title||"فيديو")+'</div>'+
+      '<a href="'+esc(link)+'" target="_blank" rel="noopener">⬇️ تحميل</a>';
+    var hist=document.getElementById("hist");
+    hist.insertBefore(item,hist.firstChild);
+  }
+  function fetchJson(url,opts,ms){
+    var ctrl=("AbortController" in window)?new AbortController():null;
+    var t=ctrl?setTimeout(function(){ctrl.abort();},ms||20000):null;
+    opts=opts||{}; if(ctrl) opts.signal=ctrl.signal;
+    return fetch(url,opts).then(function(r){
+      if(t)clearTimeout(t);
+      return r.json().catch(function(){throw new Error("bad json");});
+    },function(e){if(t)clearTimeout(t);throw e;});
+  }
+
+  function safeName(s,ext){
+    s=String(s||"musllim-video").replace(/[\\/:*?"<>|]/g,"").replace(/\s+/g," ").trim().slice(0,60);
+    return (s||"musllim-video")+ext;
+  }
+  /* نزّل الملف فعلاً بدل ما يفتح في صفحة (مشكلة سفاري آيفون): نجيبه كـ blob وبعدين نحفظه باسم واضح */
+  function fixUrl(u){return String(u||"").replace(/^http:\/\//i,"https://");}
+  var BIG_FILE_MB=60;
+  function saveFile(rawUrl,name,btn){
+    var url=fixUrl(rawUrl);
+    var old=btn?btn.innerHTML:"";
+    if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>جاري التحميل على جهازك...';}
+    function done(){if(btn){btn.disabled=false;btn.innerHTML=old;}}
+    function openDirect(msg){
+      done();
+      var a=document.createElement("a");a.href=url;a.download=name;
+      document.body.appendChild(a);a.click();
+      setTimeout(function(){a.remove();},3000);
+      toast(msg||"⚠️ الملف كبير — لو المتصفح سألك وافق على التحميل");
+    }
+    fetch(url,{method:"HEAD"}).then(function(h){return +h.headers.get("content-length")||0;},function(){return 0;})
+    .then(function(len){
+      if(len>BIG_FILE_MB*1048576){openDirect("⚠️ الملف "+Math.round(len/1048576)+" ميجا — فتحناه في تاب جديد، دوس عليه مطولاً واختار «حفظ»");return null;}
+      return fetch(url).then(function(r){
+        if(!r.ok)throw new Error("http "+r.status);
+        var total=+r.headers.get("content-length")||0,got=0;
+        if(!r.body||!r.body.getReader)return r.blob();
+        var reader=r.body.getReader(),chunks=[];
+        function pump(){
+          return reader.read().then(function(res){
+            if(res.done)return new Blob(chunks);
+            chunks.push(res.value);got+=res.value.length;
+            if(btn){
+              var mb=(got/1048576).toFixed(1);
+              btn.innerHTML='<span class="spinner"></span>بينزّل... '+mb+' ميجا'+(total?" من "+(total/1048576).toFixed(1):"");
+            }
+            return pump();
+          });
+        }
+        return pump();
+      }).then(function(b){
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(b);a.download=name;
+        document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},5000);
+        toast("✅ بيتحمّل دلوقتي — شوف مجلد التنزيلات");
+      });
+    }).catch(function(){openDirect();}).then(done);
+  }
+  window.__save=saveFile;
+
+  /* TikTok: no-watermark via tikwm */
+  function downloadTikTok(u){
+    var api="https://www.tikwm.com/api/?url="+encodeURIComponent(u.href)+"&hd=1";
+    return fetchJson(api,{},25000).then(function(j){
+      if(!j||j.code!==0||!j.data||!(j.data.play||j.data.hdplay)) throw new Error("tiktok failed");
+      var d=j.data;
+      var clean=d.hdplay||d.play;           /* hdplay/play = بدون علامة مائية */
+      var normal=d.play;
+      var title=d.title||"فيديو تيك توك";
+      var author=(d.author&&(d.author.nickname||d.author.unique_id))||"";
+      var btns="";
+      var vname=safeName(title,".mp4");
+      if(quality==="audio"&&d.music){
+        btns+='<button class="rbtn main" type="button" data-url="'+esc(d.music)+'" data-name="'+esc(safeName(title,".mp3"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت MP3</button>';
+      }
+      btns+='<button class="rbtn main" type="button" data-url="'+esc(clean)+'" data-name="'+esc(vname)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل بدون علامة مائية'+(d.hdplay?" (HD)":"")+'</button>';
+      if(normal&&normal!==clean)
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(normal)+'" data-name="'+esc(vname)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ نسخة عادية بدون علامة</button>';
+      if(d.music&&quality!=="audio")
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(d.music)+'" data-name="'+esc(safeName(title,".mp3"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
+      showResult(
+        '<h3>✅ جاهز! بدون علامة مائية</h3><div class="rflex">'+
+        (d.cover?'<img src="'+esc(d.cover)+'" alt="صورة الفيديو">':"")+
+        '<div class="rmeta"><div class="t">'+esc(title)+'</div>'+
+        (author?'<div class="a">👤 '+esc(author)+'</div>':"")+
+        '<div class="a">دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً واختار «حفظ الفيديو».</div>'+
+        '</div></div><div class="rbtns">'+btns+'</div>',true);
+      addHistory(title,d.cover,clean);
+    });
+  }
+
+  /* Other platforms: try cobalt public instances */
+  var COBALT=[
+    "https://musllim-cobalt.onrender.com/"
+  ];
+  /* صحّي سيرفر التحميل أول ما الصفحة تفتح، عشان أول لينك ميعلّقش والسيرفر نايم */
+  fetch(COBALT[0],{method:"GET"}).catch(function(){});
+  function tryCobalt(u,idx){
+    if(idx>=COBALT.length) return Promise.reject(new Error("all failed"));
+    var body={
+      url:u.href,
+      videoQuality:(quality==="max"||quality==="audio")?"1080":quality,
+      downloadMode:(quality==="audio")?"audio":"auto",
+      audioFormat:"mp3",
+      filenameStyle:"basic"
+    };
+    return fetchJson(COBALT[idx],{
+      method:"POST",
+      headers:{"Content-Type":"application/json","Accept":"application/json"},
+      body:JSON.stringify(body)
+    },(idx===0?90000:18000)).then(function(j){
+      if(j&&(j.status==="tunnel"||j.status==="redirect")&&j.url) return j;
+      if(j&&j.status==="picker"&&j.picker&&j.picker.length) return j;
+      throw new Error("cobalt error");
+    }).catch(function(){return tryCobalt(u,idx+1);});
+  }
+  /* سيرفر yt-dlp الخاص بنا — بديل لما cobalt يفشل (يوتيوب + بورن هب + Xnxx + أي موقع تاني) */
+  var YTDLP="https://musllim-ytdlp.onrender.com/";
+  var YTDLP2="https://musllim-ytdlp-production.up.railway.app/";
+  fetch(YTDLP,{method:"GET"}).catch(function(){});
+  fetch(YTDLP2,{method:"GET"}).catch(function(){});
+  function pickYtdlpFormat(j){
+    var wantH=(quality==="max"||quality==="audio")?1080:parseInt(quality,10)||1080;
+    var vids=[],auds=[];
+    (j.formats||[]).forEach(function(f){
+      if(!f.url) return;
+      var hasV=f.vcodec&&f.vcodec!=="none",hasA=f.acodec&&f.acodec!=="none";
+      if(hasV&&hasA&&(f.ext==="mp4"||f.ext==="webm")) vids.push(f);
+      else if(!hasV&&hasA) auds.push(f);
+    });
+    vids.sort(function(a,b){return (b.height||0)-(a.height||0);});
+    auds.sort(function(a,b){return (b.filesize||0)-(a.filesize||0);});
+    var best=null;
+    for(var i=0;i<vids.length;i++){ if((vids[i].height||0)<=wantH){best=vids[i];break;} }
+    if(!best) best=vids[0]||null;
+    return {video:best,audio:auds[0]||null};
+  }
+  function resolveYtdlp(base,u){
+    return fetchJson(base+"resolve",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:u.href})
+    },120000);
+  }
+  function showYtdlpResult(j,p,u){
+      if(!j||!j.formats||!j.formats.length) throw new Error("ytdlp empty");
+      var pick=pickYtdlpFormat(j);
+      if(!pick.video&&quality!=="audio") throw new Error("ytdlp no video");
+      var btns="";
+      var base=safeName(j.title||"musllim-video");
+      if(quality==="audio"){
+        var af=pick.audio||pick.video;
+        if(!af) throw new Error("ytdlp no audio");
+        btns='<button class="rbtn main" type="button" data-url="'+esc(af.url)+'" data-name="'+esc(base+"."+(af.ext||"m4a"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
+      }else{
+        var isYT=(p&&p.en==="YouTube"&&u);
+        if(isYT){
+          btns='<button class="rbtn main" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,1080,this);return false;">🎬 تحميل 1080p (صوت وصورة)</button>';
+          btns+='<button class="rbtn main" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,720,this);return false;">🎬 تحميل 720p (صوت وصورة)</button>';
+        }
+        if(pick.video){
+          btns+='<button class="rbtn '+(isYT?"alt":"main")+'" type="button" data-url="'+esc(pick.video.url)+'" data-name="'+esc(base+"."+(pick.video.ext||"mp4"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل الفيديو'+(pick.video.height?" ("+pick.video.height+"p)":"")+'</button>';
+        }
+        if(pick.audio){
+          btns+='<button class="rbtn alt" type="button" data-url="'+esc(pick.audio.url)+'" data-name="'+esc(base+"."+(pick.audio.ext||"m4a"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
+        }
+      }
+      showResult('<h3>✅ جاهز للتحميل'+(p?" من "+esc(p.name):"")+'</h3>'+
+        '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
+        '<div class="rbtns">'+btns+'</div>',true);
+      if(pick.video) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",pick.video.url);
+  }
+  function tryYtdlp(u,p){
+    return resolveYtdlp(YTDLP,u).catch(function(){return resolveYtdlp(YTDLP2,u);}).then(function(j){return showYtdlpResult(j,p,u);});
+  }
+  function tryYtdlpFast(u,p){
+    /* لليوتيوب: Railway أولاً لأنه أسرع (ريك أستلي ~5 ثواني)، وبعدين Render */
+    return resolveYtdlp(YTDLP2,u).catch(function(){return resolveYtdlp(YTDLP,u);}).then(function(j){return showYtdlpResult(j,p,u);});
+  }
+  /* دمج صوت وصورة على السيرفر — جودة 1080p حقيقية لليوتيوب */
+  function mergeDownload(base,u,height){
+    return fetchJson(base+"merge",{
+      method:"POST",
+      headers:{"Content-Type":"application/json"},
+      body:JSON.stringify({url:u.href,height:height})
+    },60000).then(function(j){
+      if(!j||!j.job) throw new Error("merge no job");
+      var jobId=j.job,tries=0;
+      return new Promise(function(resolve,reject){
+        (function poll(){
+          tries++;
+          if(tries>80){reject(new Error("merge timeout"));return;}
+          fetchJson(base+"job/"+jobId,{method:"GET"},30000).then(function(s){
+            if(s.status==="done"&&s.url) resolve(s);
+            else if(s.status==="error") reject(new Error(s.error||"merge error"));
+            else setTimeout(poll,3000);
+          }).catch(function(){setTimeout(poll,3000);});
+        })();
+      });
+    });
+  }
+  window.__merge=function(url,height,btn){
+    var u=parseUrl(url); if(!u) return false;
+    var orig=btn.innerHTML; btn.disabled=true;
+    btn.innerHTML='<span class="spinner"></span>جاري تجهيز '+height+'p... ممكن ياخد دقيقة، استنى';
+    mergeDownload(YTDLP2,u,height).catch(function(){return mergeDownload(YTDLP,u,height);}).then(function(s){
+      btn.disabled=false; btn.innerHTML=orig;
+      toast("✅ جاهز "+(s.height||height)+"p — بيتحمّل دلوقتي");
+      window.__save(s.url,safeName(s.title||"musllim-video",".mp4"),btn);
+    }).catch(function(){
+      btn.disabled=false; btn.innerHTML=orig;
+      toast("⚠️ معرفناش نجهّز الجودة دي، جرّب الزرار التاني");
+    });
+    return false;
+  };
+
+  function downloadOther(u,p){
+    return tryCobalt(u,0).then(function(j){
+      var btns="";
+      var fname=(j.filename||"").replace(/[\\/:*?"<>|]/g,"")||safeName("musllim-video",quality==="audio"?".mp3":".mp4");
+      if(j.status==="picker"){
+        j.picker.slice(0,8).forEach(function(it,i){
+          var nm=safeName("musllim-"+(i+1),it.type==="photo"?".jpg":".mp4");
+          btns+='<button class="rbtn '+(i===0?"main":"alt")+'" type="button" data-url="'+esc(it.url)+'" data-name="'+esc(nm)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل '+(it.type==="photo"?"الصورة":"الفيديو")+" "+(i+1)+'</button>';
+        });
+        if(j.audio) btns+='<button class="rbtn alt" type="button" data-url="'+esc(j.audio)+'" data-name="'+esc(safeName("musllim-audio",".mp3"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
+      }else{
+        btns='<button class="rbtn main" type="button" data-url="'+esc(j.url)+'" data-name="'+esc(fname)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ '+
+          (quality==="audio"?"تحميل الصوت MP3":"تحميل الفيديو")+'</button>';
+      }
+      if(p&&p.en==="YouTube"&&quality!=="audio"){
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,1080,this);return false;">🎬 تحميل 1080p (صوت وصورة)</button>';
+        btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,720,this);return false;">🎬 تحميل 720p (صوت وصورة)</button>';
+      }
+      showResult('<h3>✅ جاهز للتحميل'+(p?" من "+esc(p.name):"")+'</h3>'+
+        '<p>دوس زرار التحميل وهينزّل على جهازك باسم واضح — لو فتح بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو».</p>'+
+        '<div class="rbtns">'+btns+'</div>',true);
+      if(j.url) addHistory((p?p.name+" — ":"")+"فيديو جاهز للتحميل","",j.url);
+    }).catch(function(){return (p&&p.en==="YouTube")?tryYtdlpFast(u,p):tryYtdlp(u,p);});
+  }
+
+  function showFail(u,p){
+    showResult(
+      '<h3>⚠️ معرفناش نجيب الفيديو ده</h3>'+
+      '<p>ممكن الحساب يكون خاص، أو الفيديو اتشال، أو '+(p?esc(p.name):"المنصة")+
+      ' مانعة التحميل المباشر للرابط ده دلوقتي. اتأكد إن الرابط صح وإن الفيديو عام، وجرّب تاني بعد شوية.</p>'+
+      '<div class="rbtns">'+
+      '<button class="rbtn alt" type="button" id="copyBtn">📋 نسخ الرابط</button>'+
+      '<a class="rbtn alt" href="'+esc(u.href)+'" target="_blank" rel="noopener">↗️ فتح الرابط الأصلي</a>'+
+      '</div>',false);
+    var cb=document.getElementById("copyBtn");
+    if(cb) cb.addEventListener("click",function(){
+      if(navigator.clipboard&&navigator.clipboard.writeText){
+        navigator.clipboard.writeText(u.href).then(function(){toast("✅ اتنسخ الرابط");});
+      }else toast("انسخ الرابط من الخانة فوق");
+    });
+  }
+
+  function startDownload(){
+    var u=parseUrl(urlInput.value);
+    if(!u){toast("⚠️ الصق رابط فيديو صح الأول");urlInput.focus();return;}
+    var p=platformOf(u);
+    dlBtn.disabled=true;
+    dlBtn.innerHTML='<span class="spinner"></span>جاري جلب الفيديو بجودة عالية... ممكن ياخد دقيقة، استنى شوية';
+    resultEl.className="result"; resultEl.innerHTML="";
+
+    var job;
+    if(/\.(mp4|webm|mov|m4v|mp3|m4a)(\?|#|$)/i.test(u.pathname)&&(!p||p.en==="Direct MP4")){
+      job=Promise.resolve().then(function(){
+        var m=/\.(mp4|webm|mov|m4v|mp3|m4a)/i.exec(u.pathname);
+        var nm=safeName("musllim-video",(m?m[0].toLowerCase():".mp4"));
+        showResult('<h3>✅ ده رابط ملف مباشر</h3><p>دوس تحميل وهيتنزّل على طول.</p>'+
+          '<div class="rbtns"><button class="rbtn main" type="button" data-url="'+esc(u.href)+'" data-name="'+esc(nm)+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل الملف</button></div>',true);
+        addHistory("ملف مباشر","",u.href);
+      });
+    }else if(p&&p.en==="TikTok"){
+      job=downloadTikTok(u).catch(function(){return downloadOther(u,p);});
+    }else if(p&&p.en==="YouTube"){
+      /* يوتيوب: cobalt بيفشل عليها (error.api.youtube.login) — نروح على yt-dlp على طول */
+      job=tryYtdlpFast(u,p);
+    }else{
+      job=downloadOther(u,p);
+    }
+    job.catch(function(){showFail(u,p);}).then(function(){
+      dlBtn.disabled=false;
+      dlBtn.innerHTML="⬇️ تحميل الفيديو دلوقتي";
+    });
+  }
+  dlBtn.addEventListener("click",startDownload);
+  refreshDetect();
+})();
+</script>
+</body>
+</html>
