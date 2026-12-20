@@ -401,36 +401,48 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
     return (s||"musllim-video")+ext;
   }
   /* نزّل الملف فعلاً بدل ما يفتح في صفحة (مشكلة سفاري آيفون): نجيبه كـ blob وبعدين نحفظه باسم واضح */
-  function saveFile(url,name,btn){
+  function fixUrl(u){return String(u||"").replace(/^http:\/\//i,"https://");}
+  var BIG_FILE_MB=60;
+  function saveFile(rawUrl,name,btn){
+    var url=fixUrl(rawUrl);
     var old=btn?btn.innerHTML:"";
     if(btn){btn.disabled=true;btn.innerHTML='<span class="spinner"></span>جاري التحميل على جهازك...';}
-    fetch(url).then(function(r){
-      if(!r.ok)throw new Error("http "+r.status);
-      var total=+r.headers.get("content-length")||0,got=0;
-      if(!r.body||!r.body.getReader)return r.blob();
-      var reader=r.body.getReader(),chunks=[];
-      function pump(){
-        return reader.read().then(function(res){
-          if(res.done)return new Blob(chunks);
-          chunks.push(res.value);got+=res.value.length;
-          if(btn){
-            var mb=(got/1048576).toFixed(1);
-            btn.innerHTML='<span class="spinner"></span>بينزّل... '+mb+' ميجا'+(total?" من "+(total/1048576).toFixed(1):"");
-          }
-          return pump();
-        });
-      }
-      return pump();
-    }).then(function(b){
-      var a=document.createElement("a");
-      a.href=URL.createObjectURL(b);a.download=name;
+    function done(){if(btn){btn.disabled=false;btn.innerHTML=old;}}
+    function openDirect(msg){
+      done();
+      var a=document.createElement("a");a.href=url;a.download=name;
       document.body.appendChild(a);a.click();
-      setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},5000);
-      toast("✅ بيتحمّل دلوقتي — شوف مجلد التنزيلات");
-    }).catch(function(){
-      window.open(url,"_blank");
-      toast("⚠️ لو فتح الفيديو بدل ما ينزّل، دوس مطولاً عليه واختار «حفظ الفيديو»");
-    }).then(function(){if(btn){btn.disabled=false;btn.innerHTML=old;}});
+      setTimeout(function(){a.remove();},3000);
+      toast(msg||"⚠️ الملف كبير — لو المتصفح سألك وافق على التحميل");
+    }
+    fetch(url,{method:"HEAD"}).then(function(h){return +h.headers.get("content-length")||0;},function(){return 0;})
+    .then(function(len){
+      if(len>BIG_FILE_MB*1048576){openDirect("⚠️ الملف "+Math.round(len/1048576)+" ميجا — فتحناه في تاب جديد، دوس عليه مطولاً واختار «حفظ»");return null;}
+      return fetch(url).then(function(r){
+        if(!r.ok)throw new Error("http "+r.status);
+        var total=+r.headers.get("content-length")||0,got=0;
+        if(!r.body||!r.body.getReader)return r.blob();
+        var reader=r.body.getReader(),chunks=[];
+        function pump(){
+          return reader.read().then(function(res){
+            if(res.done)return new Blob(chunks);
+            chunks.push(res.value);got+=res.value.length;
+            if(btn){
+              var mb=(got/1048576).toFixed(1);
+              btn.innerHTML='<span class="spinner"></span>بينزّل... '+mb+' ميجا'+(total?" من "+(total/1048576).toFixed(1):"");
+            }
+            return pump();
+          });
+        }
+        return pump();
+      }).then(function(b){
+        var a=document.createElement("a");
+        a.href=URL.createObjectURL(b);a.download=name;
+        document.body.appendChild(a);a.click();
+        setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},5000);
+        toast("✅ بيتحمّل دلوقتي — شوف مجلد التنزيلات");
+      });
+    }).catch(function(){openDirect();}).then(done);
   }
   window.__save=saveFile;
 
@@ -467,12 +479,7 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
 
   /* Other platforms: try cobalt public instances */
   var COBALT=[
-    "https://musllim-cobalt.onrender.com/",
-    "https://download.cloudwaddie.com/",
-    "https://cobalt-backend.canine.tools/",
-    "https://bergung-api.hoffnungfuerdiezukunft.net/",
-    "https://api.cobalt.rpkiinval.id/",
-    "https://cobalt-api.lamps-dev.dev/"
+    "https://musllim-cobalt.onrender.com/"
   ];
   /* صحّي سيرفر التحميل أول ما الصفحة تفتح، عشان أول لينك ميعلّقش والسيرفر نايم */
   fetch(COBALT[0],{method:"GET"}).catch(function(){});
@@ -534,12 +541,13 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
         if(!af) throw new Error("ytdlp no audio");
         btns='<button class="rbtn main" type="button" data-url="'+esc(af.url)+'" data-name="'+esc(base+"."+(af.ext||"m4a"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
       }else{
-        if(pick.video){
-          btns='<button class="rbtn main" type="button" data-url="'+esc(pick.video.url)+'" data-name="'+esc(base+"."+(pick.video.ext||"mp4"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل الفيديو'+(pick.video.height?" ("+pick.video.height+"p)":"")+'</button>';
+        var isYT=(p&&p.en==="YouTube"&&u);
+        if(isYT){
+          btns='<button class="rbtn main" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,1080,this);return false;">🎬 تحميل 1080p (صوت وصورة)</button>';
+          btns+='<button class="rbtn main" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,720,this);return false;">🎬 تحميل 720p (صوت وصورة)</button>';
         }
-        if(p&&p.en==="YouTube"&&u){
-          btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,1080,this);return false;">🎬 تحميل 1080p (صوت وصورة)</button>';
-          btns+='<button class="rbtn alt" type="button" data-url="'+esc(u.href)+'" onclick="__merge(this.dataset.url,720,this);return false;">🎬 تحميل 720p (صوت وصورة)</button>';
+        if(pick.video){
+          btns+='<button class="rbtn '+(isYT?"alt":"main")+'" type="button" data-url="'+esc(pick.video.url)+'" data-name="'+esc(base+"."+(pick.video.ext||"mp4"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">⬇️ تحميل الفيديو'+(pick.video.height?" ("+pick.video.height+"p)":"")+'</button>';
         }
         if(pick.audio){
           btns+='<button class="rbtn alt" type="button" data-url="'+esc(pick.audio.url)+'" data-name="'+esc(base+"."+(pick.audio.ext||"m4a"))+'" onclick="__save(this.dataset.url,this.dataset.name,this);return false;">🎵 تحميل الصوت</button>';
@@ -656,8 +664,8 @@ footer .fname{font-family:"Inter";direction:ltr;display:inline-block;font-weight
     }else if(p&&p.en==="TikTok"){
       job=downloadTikTok(u).catch(function(){return downloadOther(u,p);});
     }else if(p&&p.en==="YouTube"){
-      /* يوتيوب: cobalt الأول — جودة أعلى (1080p) — وبعدين yt-dlp السريع */
-      job=downloadOther(u,p);
+      /* يوتيوب: cobalt بيفشل عليها (error.api.youtube.login) — نروح على yt-dlp على طول */
+      job=tryYtdlpFast(u,p);
     }else{
       job=downloadOther(u,p);
     }
